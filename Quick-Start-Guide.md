@@ -1,1 +1,0 @@
-This guide is created to help provide a few quick start tips for using the Thycotic.SecretServer module and the commands provided.
