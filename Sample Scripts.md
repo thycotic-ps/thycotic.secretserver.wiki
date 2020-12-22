@@ -1,4 +1,4 @@
-# Pulling report data
+## Pulling report data
 
 ```powershell
 <#
@@ -26,7 +26,7 @@ foreach ($row in $data.rows) {
 $results
 ```
 
-# Update the Notes field on a Secret
+## Update the Notes field on a Secret
 
 ```powershell
 $cred = [pscredential]::new('api',(ConvertTo-SecureString 'mypassword' -AsPlainText -Force))

@@ -5,3 +5,4 @@
 * [[Get-TssSecret]]
 * [[Verbose]]
 * [[WhatIf]]
+* [[Sample Scripts]]

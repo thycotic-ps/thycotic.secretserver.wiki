@@ -5,3 +5,4 @@
 * [Get-TssSecret](https://github.com/thycotic-ps/thycotic.secretserver/wiki/Get-TssSecret)
 * [Verbose](https://github.com/thycotic-ps/thycotic.secretserver/wiki/Verbose)
 * [WhatIf](https://github.com/thycotic-ps/thycotic.secretserver/wiki/WhatIf)
+* [Sample Scripts](https://github.com/thycotic-ps/thycotic.secretserver/wiki/Sample-Scripts)
