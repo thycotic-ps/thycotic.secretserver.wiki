@@ -1,9 +1,7 @@
-# Authentication
-
 To start you need to have an authenticated session to your Secret Server. 
 
 Supported authentication types (at this time):
-- OAuth2 (username/passwordA)
+- OAuth2 (username/password)
 
 ## New-TssSession
 
@@ -43,4 +41,4 @@ Import-Module Thycotic.SecretServer
 Get-Help about_tsssession
 ```
 
-<img src="https://user-images.githubusercontent.com/11204251/102905134-4f0c5e00-4438-11eb-8504-72107e0aed8a.png">
+<img src="https://user-images.githubusercontent.com/11204251/102905134-4f0c5e00-4438-11eb-8504-72107e0aed8a.png" width="691" height="658" alt="sample output of about_tsssession help">
