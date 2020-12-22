@@ -1,6 +1,6 @@
 ## Alias gts
 
-Being that this command will be used heavily a 3-character alias has been added to save those in interactive sessions.
+A 3-character alias has been added to save those in interactive sessions.
 
 ```powershell
 $session = nts 'https://proservices.secretservercloud.com' $secretCloudCred
@@ -11,7 +11,7 @@ gts $session 36
 
 ## GetCredential Method
 
-A method has been added to Get-TssSecret to make it simpler for users to get a PSCredential in their  PowerShell scripts. It is common that modules or other systems for authentication accept a PSCredential object. This method simplifies this for authors in their scripts:
+A method has been added to Get-TssSecret to make it simpler for users to get a PSCredential in their  PowerShell scripts. Commonly, modules or other systems for authentication accept a PSCredential object. This method simplifies this for authors in their scripts:
 
 ```powershell
 $session = New-TssSession -SecretServer 'https://proservices.secretservercloud.com' -Credentials $secretCloudCred

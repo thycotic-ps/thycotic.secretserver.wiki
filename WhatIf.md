@@ -1,4 +1,4 @@
-Functions that have common verbs for making changes (e.g., Set, Remove, New, etc.) will have support for the -WhatIf parameter. This parameter can be used to verify the endpoint and body (if required) that will be sent to the endpoint.
+Functions that have common verbs for making changes (i.e., Set, Remove, New) will support the -WhatIf parameter. This parameter can verify the endpoint and body (if required) that will be sent to the endpoint.
 
 ```powershell
 $session = New-TssSession -SecretServer 'https://proservices.secretservercloud.com' -Credential $secretCloudCred
