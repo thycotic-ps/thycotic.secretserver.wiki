@@ -1,1 +1,3 @@
-Welcome to the thycotic.secretserver wiki!
+# Start here
+
+[Quick Start Guide](https://github.com/thycotic-ps/thycotic.secretserver/wiki/Quick-Start-Guide)
