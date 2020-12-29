@@ -1,4 +1,4 @@
-# Quick Start Guide
+## Quick Start Guide
 
 * [[Authentication]]
 * [[Invoke-TssRestApi]]
@@ -7,6 +7,6 @@
 * [[WhatIf]]
 * [[Sample Scripts]]
 
-# Development Guide
+## Development Guide
 
 * [[Test Setup]]
