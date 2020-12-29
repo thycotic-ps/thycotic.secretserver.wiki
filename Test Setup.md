@@ -13,3 +13,17 @@ The root folder: `tss_module_testing`. All child folders exist for each function
 ## Pester
 
 The test is written for Pester 5.1, minimum, version and will not run on a lower version due to syntax and framework changes made to that module. Documentation for Pester can be found [here](https://pester.dev).
+
+## Limitations
+
+Some tests do not have direct integration tests because of external systems or resources being required to use them (e.g., Distributed Engines). In some cases, where possible, mocking will be utilized to expand the unit test coverage as much as possible.
+
+## `Constants.ps1` File
+
+The `constants` file is utilized by the test to indicate the following:
+
+- Secret Server URL
+- Secret Server User credential
+
+In my test build used for running the tests before each release, I have the credential saved in my PowerShell profile. If you save this file to your profile directly (`$env:USERPROFILE`) you can include all that code directly.
+The file will check if `"$env:USERPROFILE\constants.ps1"` exists and if it does, will dot-source the file instead of using the values from the repository's version.
