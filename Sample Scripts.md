@@ -30,7 +30,7 @@ $results
 
 ```powershell
 $cred = [pscredential]::new('api',(ConvertTo-SecureString 'mypassword' -AsPlainText -Force))
-$session = New-TssSession -SecretServer 'https://proservices.secretservercloud.com' -Credential $cred
+$session = New-TssSession -SecretServer 'https://tenant.secretservercloud.com' -Credential $cred
 $setParams = @{
   TssSession = $session
   Id = 27
@@ -38,4 +38,36 @@ $setParams = @{
   Value = "Updated the notes field on $(Get-Date)"
 }
 Set-TssSession @setParams
+```
+
+## Get PSCredential for Secrets (Piping support)
+
+> Where output has a matching property to input of another function, nature of PowerShell should support pipeling those commands together.
+
+```powershell
+$cred = [pscredential]::new('api',(ConvertTo-SecureString 'mypassword' -AsPlainText -Force))
+$session = nts 'https://vault.company.com' $cred
+
+# Set the TssSession parameter for every command in the module (save typing and referencing)
+$PSDefaultParameterValues.Remove("*:TssSession")
+$PSDefaultParameterValues.Add("*:TssSession",$TssSession)
+
+$secrets = Search-TssSecret -FolderId 6 | Get-TssSecret
+$secrets.GetCredential()
+```
+
+```console
+[PS 5.1] [23:43:42] [783.0ms ] C:\
+ [61] > $secrets = Search-TssSecret -FolderId 6 | Get-TssSecret
+[PS 5.1] [23:43:46] [420.0ms ] C:\
+ [62] > $secrets.GetCredential()
+
+UserName                               Password
+--------                               --------
+searchsecretuser   System.Security.SecureString
+searchsecretaduser System.Security.SecureString
+
+
+[PS 5.1] [23:43:54] [  8.0ms ] C:\
+ [63] >
 ```
