@@ -71,3 +71,28 @@ searchsecretaduser System.Security.SecureString
 [PS 5.1] [23:43:54] [  8.0ms ] C:\
  [63] >
 ```
+
+## Connect to SQL Server using Secret Server secret
+
+```powershell
+Import-Module Thycotic.SecretServer,dbatools
+$s = New-TssSession -SecretServer $ssv3 -Credential $secretVault3Cred
+New-Variable -Name TssSession -Value $s -Scope Script -Force
+$PSDefaultParameterValues.Remove("*:TssSession")
+$PSDefaultParameterValues.Add("*:TssSession",$TssSession)
+
+# Locate the secret for SQL Server of interest: sql.lab.local
+# Only one login for this server exists so no additional filtering is required
+Search-TssSecret -FieldSlug server -FieldText 'sql.lab.local' -ExactMatch
+
+# I can pipe that directly to Get-TssSecret to get the fields, capturing it to a variable
+$sqlSecret = Search-TssSecret -FieldSlug server -FieldText 'sql' | Get-TssSecret
+
+# Call the GetValue() and pass in the slug name to output the server value
+$sqlSecret.GetValue('server')
+
+# Use the previous method for passing those field values required to dbatools command Connect-DbaInstance
+# Then output the list of databases on the instance
+$sqlcn = Connect-DbaInstance -SqlInstance $sqlSecret.GetValue('server') -SqlCredential $sqlSecret.GetCredential()
+Get-DbaDatabase -SqlInstance $sqlcn
+```
