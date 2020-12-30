@@ -42,7 +42,7 @@ Set-TssSession @setParams
 
 ## Get PSCredential for Secrets (Piping support)
 
-> Where output has a matching property to input of another function, nature of PowerShell should support pipeling those commands together.
+> Where output has a matching property to input of another function, nature of PowerShell should support piping those commands together.
 
 ```powershell
 $cred = [pscredential]::new('api',(ConvertTo-SecureString 'mypassword' -AsPlainText -Force))
