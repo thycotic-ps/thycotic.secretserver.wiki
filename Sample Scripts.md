@@ -88,11 +88,11 @@ Search-TssSecret -FieldSlug server -FieldText 'sql.lab.local' -ExactMatch
 # I can pipe that directly to Get-TssSecret to get the fields, capturing it to a variable
 $sqlSecret = Search-TssSecret -FieldSlug server -FieldText 'sql' | Get-TssSecret
 
-# Call the GetValue() and pass in the slug name to output the server value
-$sqlSecret.GetValue('server')
+# Call the GetFieldValue() and pass in the slug name to output the server value
+$sqlSecret.GetFieldValue('server')
 
 # Use the previous method for passing those field values required to dbatools command Connect-DbaInstance
 # Then output the list of databases on the instance
-$sqlcn = Connect-DbaInstance -SqlInstance $sqlSecret.GetValue('server') -SqlCredential $sqlSecret.GetCredential()
+$sqlcn = Connect-DbaInstance -SqlInstance $sqlSecret.GetFieldValue('server') -SqlCredential $sqlSecret.GetCredential()
 Get-DbaDatabase -SqlInstance $sqlcn
 ```
