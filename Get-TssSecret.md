@@ -14,7 +14,7 @@ gts $session 36
 A method has been added to Get-TssSecret to make it simpler for users to get a PSCredential in their  PowerShell scripts. Commonly, modules or other systems for authentication accept a PSCredential object. This method simplifies this for authors in their scripts:
 
 ```powershell
-$session = New-TssSession -SecretServer 'https://proservices.secretservercloud.com' -Credentials $secretCloudCred
+$session = New-TssSession -SecretServer 'https://proservices.secretservercloud.com' -Credential $secretCloudCred
 $secret = gts $session 4
 
 $secret.Items
