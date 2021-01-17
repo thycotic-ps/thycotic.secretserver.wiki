@@ -1,6 +1,7 @@
 To start, you need to have an authenticated session to your Secret Server.
 
 Supported authentication types (at this time):
+
 - OAuth2 (username/password)
 
 # New-TssSession
@@ -32,13 +33,23 @@ $session = nts 'https://proservices.secretservercloud.com' $secretCloudCred
 
 ## TssSession Methods
 
-The object you get as an output of New-TssSession is a custom class type of TssSession. The module is written to build this type, and that provides a few additional methods that may be of use in scripting.
+`New-TssSession` will output a `TssSession` object. This function is used to create the authentication object that is provided to all functions. You can utilize `$PSBoundParameters` in order to save passing this in your scripts:
 
-Help is included in the module for more details on this:
+```powershell
+$cred = [pscredential]::new('apiuser',(Convert-ToSecretString -String 'P@ssord567yuijklm,*(U' -AsPlainText -Force))
+$session = New-TssSession -SecretServer 'https://alpha/SecretServer' -Credential $cred
+$PSDefaultParameterValues.Add("*:TssSession",$session)
+Get-TssSecret -Id 24
+```
+
+In addition to setting the `TssSession` value for your current session you may want to clean this up at the end of your script. You can remove that default parameter value: `$PSDefaultParameterValues.Remove("*:TssSession")`.
+
+Help is included in the module for more details on the TssSession object and `New-TssSession` function:
 
 ```powershell
 Import-Module Thycotic.SecretServer
 Get-Help about_tsssession
+Get-Help New-TssSession
 ```
 
 <img src="https://user-images.githubusercontent.com/11204251/102905134-4f0c5e00-4438-11eb-8504-72107e0aed8a.png" width="691" height="658" alt="sample output of about_tsssession help">
