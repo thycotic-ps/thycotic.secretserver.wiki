@@ -4,7 +4,9 @@ Test framework for this module includes both unit and integration tests. Integra
 
 ## Prerequisites
 
-The tests require a specific folder to exists and are part of the export XML file included in the repository. The XML file is in the repository's root tests folder and can be imported into your Secret Server installation. I would recommend any account you use to test against Secret Server restricted to the root test folder noted below.
+The tests require a specific folder to exists and are part of the export XML file included in the repository. The XML file is in the repository's [tests folder](https://github.com/thycotic-ps/thycotic.secretserver/tree/master/tests/secretserver_exports) and can be imported into your Secret Server installation. I also have a custom template that can be used to test the `Set-TssSecret` command, among others. The attachment for that specific secret is not included in the export, but I have added a pdf file that you can simply attach after the import is done.
+
+I would recommend creating a local application account and grant it ownership of the `tss_module`_testing` folder. Then utilize that account to run the tests.
 
 The root folder: `tss_module_testing`. All child folders exist for each function that requires a specific test secret.
 
