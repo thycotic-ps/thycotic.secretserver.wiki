@@ -3,7 +3,6 @@
 * [[Authentication]]
 * [[Invoke-TssRestApi]]
 * [[Get-TssSecret]]
-* [[Raw]]
 * [[Verbose]]
 * [[WhatIf]]
 * [[Sample Scripts]]
