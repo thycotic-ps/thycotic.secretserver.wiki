@@ -1,6 +1,12 @@
 ## Introduction
 
-Test framework for this module includes both unit and integration tests. Integration tests require a Secret Server installation to be up and running.
+The test framework for this module includes both unit and integration tests. Integration tests require a Secret Server installation to be up and running.
+
+🚨 
+**Tests pertaining to folders and secrets will be restricted to only work against a specific folder (`tss_module_testing`). Function tests that affect or create objects outside of this will be restricted to mocking where feasible (e.g., configuration, site configurations, etc.). It is recommended to test against a test environment.**
+
+🚨
+**You accept the risk of running these tests against your production environment.**
 
 ## Prerequisites
 
